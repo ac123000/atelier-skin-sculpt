@@ -26,6 +26,10 @@ export function ClassCalendar({ sessions = [], selectedId, onSelect }) {
 
   return (
     <div className="min-w-0">
+      <p className="mb-3 border border-gold/40 bg-secondary px-3 py-2 text-xs leading-relaxed text-foreground/70">
+        Hypothetical schedule for this preview only. Class times and spots are examples, not the real
+        timetable.
+      </p>
       <div className="flex gap-2 overflow-x-auto pb-2">
         {dates.map((date) => {
           const isActive = date === activeDate;
