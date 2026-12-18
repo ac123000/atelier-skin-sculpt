@@ -18,6 +18,8 @@ export const Route = createRootRoute({
           "Two studios, one address in downtown Palo Alto. Atelier Skin is our facial bar; Atelier Sculpt is our private and group Pilates studio. Book either one on its own.",
       },
       { name: "theme-color", content: "#0A0A0A" },
+      // Preview build: keep it out of search engines so customers don't land here.
+      { name: "robots", content: "noindex, nofollow" },
     ],
     // No icon link: the platform adds the app's logo when serving.
     links: [

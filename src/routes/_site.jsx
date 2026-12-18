@@ -10,6 +10,10 @@ export const Route = createFileRoute("/_site")({
 function SiteLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <div className="bg-rose/90 px-4 py-2 text-center text-xs leading-relaxed text-white">
+        Design preview only, not the official Atelier website. To book or pay, visit{" "}
+        <a href="https://ateliersculpt.com" className="underline">ateliersculpt.com</a> or call 650-445-0881.
+      </div>
       <SiteHeader />
       <main className="flex-1 pb-24 lg:pb-0">
         <Outlet />
