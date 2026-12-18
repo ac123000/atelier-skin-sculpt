@@ -14,11 +14,11 @@ const formatExpiry = (value) => {
 };
 
 export function CardForm({ amount, onPay }) {
-  const [name, setName] = useState("Demo Customer");
-  const [card, setCard] = useState("4242 4242 4242 4242");
-  const [expiry, setExpiry] = useState("12 / 30");
-  const [cvc, setCvc] = useState("123");
-  const [zip, setZip] = useState("94301");
+  const [name, setName] = useState("");
+  const [card, setCard] = useState("");
+  const [expiry, setExpiry] = useState("");
+  const [cvc, setCvc] = useState("");
+  const [zip, setZip] = useState("");
   const [error, setError] = useState("");
 
   const submit = (event) => {
@@ -45,10 +45,8 @@ export function CardForm({ amount, onPay }) {
           id="card-name"
           className="field"
           value={name}
-          autoComplete="off"
+          autoComplete="cc-name"
           placeholder="Alex Morgan"
-          readOnly
-          disabled
           onChange={(event) => setName(event.target.value)}
         />
       </div>
@@ -63,11 +61,9 @@ export function CardForm({ amount, onPay }) {
             className="field pr-12"
             value={card}
             inputMode="numeric"
-            autoComplete="off"
+            autoComplete="cc-number"
             placeholder="4242 4242 4242 4242"
-            readOnly
-            disabled
-          onChange={(event) => setCard(formatCard(event.target.value))}
+            onChange={(event) => setCard(formatCard(event.target.value))}
           />
           <CreditCard
             className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/35"
@@ -86,11 +82,9 @@ export function CardForm({ amount, onPay }) {
             className="field"
             value={expiry}
             inputMode="numeric"
-            autoComplete="off"
+            autoComplete="cc-exp"
             placeholder="MM / YY"
-            readOnly
-            disabled
-          onChange={(event) => setExpiry(formatExpiry(event.target.value))}
+            onChange={(event) => setExpiry(formatExpiry(event.target.value))}
           />
         </div>
         <div>
@@ -102,11 +96,9 @@ export function CardForm({ amount, onPay }) {
             className="field"
             value={cvc}
             inputMode="numeric"
-            autoComplete="off"
+            autoComplete="cc-csc"
             placeholder="123"
-            readOnly
-            disabled
-          onChange={(event) => setCvc(digits(event.target.value).slice(0, 4))}
+            onChange={(event) => setCvc(digits(event.target.value).slice(0, 4))}
           />
         </div>
       </div>
@@ -120,10 +112,8 @@ export function CardForm({ amount, onPay }) {
           className="field"
           value={zip}
           inputMode="numeric"
-          autoComplete="off"
+          autoComplete="postal-code"
           placeholder="94301"
-          readOnly
-          disabled
           onChange={(event) => setZip(digits(event.target.value).slice(0, 5))}
         />
       </div>
@@ -131,12 +121,12 @@ export function CardForm({ amount, onPay }) {
       {error ? <p className="text-xs text-rose">{error}</p> : null}
 
       <button type="submit" className="btn btn-solid w-full">
-        Preview payment (demo) · ${amount}
+        Pay ${amount}
       </button>
 
       <p className="flex items-start gap-2 text-xs leading-relaxed text-foreground/45">
         <Lock className="mt-0.5 h-3.5 w-3.5 flex-none" strokeWidth={1.5} />
-        Design preview only. This page cannot take real payments, and no card is charged.
+        Test checkout: card details are not stored and no card is charged.
       </p>
     </form>
   );
