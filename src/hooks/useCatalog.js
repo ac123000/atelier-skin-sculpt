@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { generateSessions } from "@/lib/classSchedule";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import {
@@ -57,15 +59,10 @@ export function usePromo() {
 }
 
 export function useClassSessions() {
-  const { data } = useQuery({
-    queryKey: ["class-sessions"],
-    retry: false,
-    queryFn: async () =>
-      rowsOf(await base44.entities.ClassSession.list({ sort: "date", limit: 300 })).filter(
-        (item) => item.active !== false
-      ),
-  });
-  return data || [];
+  // Built in the browser so "today" is always the visitor's today (pages are pre-rendered at build time).
+  const [sessions, setSessions] = useState([]);
+  useEffect(() => setSessions(generateSessions()), []);
+  return sessions;
 }
 
 export function useSettings() {

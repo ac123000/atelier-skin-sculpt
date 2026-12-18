@@ -85,7 +85,7 @@ export function BookingFlow({ house, services, addons = [], source, intro, foote
       </fieldset>
 
       {needsTime ? (
-        <fieldset className="mt-6">
+        <fieldset className="mt-6 min-w-0">
           <legend className="field-label">Pick a time</legend>
           <ClassCalendar
             sessions={(sessions || []).filter(
@@ -98,7 +98,7 @@ export function BookingFlow({ house, services, addons = [], source, intro, foote
       ) : null}
 
       {addons.length ? (
-        <fieldset className="mt-6">
+        <fieldset className="mt-6 min-w-0">
           <legend className="field-label">Add-ons</legend>
           <p className="mb-3 text-sm leading-relaxed text-foreground/60">
             Optional, added to the same appointment and paid together.
